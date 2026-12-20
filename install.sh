@@ -3,6 +3,22 @@
 set -e
 
 # ------------------------------------------------------------
+# Handle --switch-preset when piped via curl|bash
+# Stdin is consumed by the pipe, so re-download to a file and
+# re-exec with /dev/tty as stdin for the interactive preset menu.
+# ------------------------------------------------------------
+
+if [ "${1:-}" = "--switch-preset" ] || [ "${1:-}" = "switch-preset" ]; then
+    if [ ! -t 0 ] && [ "${WAVESHELL_PRESET_REEXEC:-}" != "1" ]; then
+        export WAVESHELL_PRESET_REEXEC=1
+        TMPDIR="$(mktemp -d)"
+        trap 'rm -rf "${TMPDIR}"' EXIT
+        curl -fsSL "https://raw.githubusercontent.com/Zoltraak57/WaveShell/main/install.sh" -o "${TMPDIR}/install.sh"
+        exec bash "${TMPDIR}/install.sh" "$1" < /dev/tty
+    fi
+fi
+
+# ------------------------------------------------------------
 # Support running via curl | bash
 # If the script file isn't available locally (piped from curl),
 # download all needed project files to a temp directory first.
@@ -58,8 +74,6 @@ switch_preset() {
 
     if [ -t 0 ]; then
         read -rp "Choose preset [1-3]: " choice
-    elif [ -c /dev/tty ]; then
-        read -rp "Choose preset [1-3]: " choice < /dev/tty
     else
         echo "ERROR: Cannot read interactive input. Run in a terminal."
         exit 1
