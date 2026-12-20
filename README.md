@@ -14,11 +14,22 @@ A lightweight, click-through audio visualizer widget for [Quickshell](https://qu
 | **Medium** | Balanced, all-around (default) |
 | **Low** | Smooth, ambient, and light |
 
-<p align="center">
-  <img src="images/preset-high.png" width="320" alt="WaveShell high preset">
-  <img src="images/preset-medium.png" width="320" alt="WaveShell medium preset">
-  <img src="images/preset-low.png" width="320" alt="WaveShell low preset">
-</p>
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <strong>High</strong><br>
+      <img src="images/preset-high.png" width="100%" alt="WaveShell high preset">
+    </td>
+    <td align="center" width="33%">
+      <strong>Medium</strong><br>
+      <img src="images/preset-medium.png" width="100%" alt="WaveShell medium preset">
+    </td>
+    <td align="center" width="33%">
+      <strong>Low</strong><br>
+      <img src="images/preset-low.png" width="100%" alt="WaveShell low preset">
+    </td>
+  </tr>
+</table>
 
 WaveShell runs as a `systemd --user` service. It starts automatically with your graphical session and restarts if it crashes.
 
