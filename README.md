@@ -6,10 +6,8 @@ A lightweight, click-through audio visualizer widget for [Quickshell](https://qu
 
 
 
-<td align="center
-  ### Preset previews
+### Preset previews
 
-<td align="center
 | Preset | Description |
 |:--|:--|
 | **High** | Energetic, punchy, and bass-heavy |
