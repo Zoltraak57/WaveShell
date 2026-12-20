@@ -1,25 +1,21 @@
 # WaveShell
 
 A lightweight, click-through audio visualizer widget for [Quickshell](https://quickshell.outfoxxed.me/) on Wayland. WaveShell draws a smooth, reactive waveform/spectrum ridge along the edge of your screen, driven by real-time audio data from [`cava`](https://github.com/karlstav/cava).
-
 # Preview
-
-
-
-
 
 ### Preset Previews
 
-| Preset | Preview |
-|--------|---------|
+| Preset | Description |
+|--------|-------------|
 | **high** | Energetic, punchy, bass-heavy |
 | **medium** | Balanced, all-around (default) |
 | **low** | Smooth, ambient, light |
 
-<img src="images/preset-high.png" width="300" alt="high preset">
-<img src="images/preset-medium.png" width="300" alt="medium preset">
-<img src="images/preset-low.png" width="300" alt="low preset">
-
+<p align="center">
+  <img src="images/preset-high.png" width="320" alt="high preset">
+  <img src="images/preset-medium.png" width="320" alt="medium preset">
+  <img src="images/preset-low.png" width="320" alt="low preset">
+</p>
 
 It runs as a `systemd --user` service so it starts automatically with your graphical session and restarts itself if it ever crashes.
 
