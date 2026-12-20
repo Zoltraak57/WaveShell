@@ -1,52 +1,67 @@
 # WaveShell
 
-A lightweight, click-through audio visualizer widget for [Quickshell](https://quickshell.outfoxxed.me/) on Wayland. WaveShell draws a smooth, reactive waveform/spectrum ridge along the edge of your screen, driven by real-time audio data from [`cava`](https://github.com/karlstav/cava).
-# Preview
+A lightweight, click-through audio visualizer widget for [Quickshell](https://quickshell.outfoxxed.me/) on Wayland. WaveShell displays a smooth, reactive waveform or spectrum ridge along the edge of your screen, powered by real-time audio data from [`cava`](https://github.com/karlstav/cava).
 
-### Preset Previews
+**Language:** [English](README.md) · [Bahasa Indonesia](README-ID.md)
+
+## Preview
+
+### Preset previews
 
 | Preset | Description |
-|--------|-------------|
-| **high** | Energetic, punchy, bass-heavy |
-| **medium** | Balanced, all-around (default) |
-| **low** | Smooth, ambient, light |
+|:--|:--|
+| **High** | Energetic, punchy, and bass-heavy |
+| **Medium** | Balanced, all-around (default) |
+| **Low** | Smooth, ambient, and light |
 
 <p align="center">
-  <img src="images/preset-high.png" width="320" alt="high preset">
-  <img src="images/preset-medium.png" width="320" alt="medium preset">
-  <img src="images/preset-low.png" width="320" alt="low preset">
+  <img src="images/preset-high.png" width="320" alt="WaveShell high preset">
+  <img src="images/preset-medium.png" width="320" alt="WaveShell medium preset">
+  <img src="images/preset-low.png" width="320" alt="WaveShell low preset">
 </p>
 
-It runs as a `systemd --user` service so it starts automatically with your graphical session and restarts itself if it ever crashes.
+WaveShell runs as a `systemd --user` service. It starts automatically with your graphical session and restarts if it crashes.
 
-**Language:** [English]() | [Bahasa Indonesia](README-ID.md)
+## Installation
 
----
+### Quick install
 
-## Quick install via curl
+Run the following command:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Zoltraak57/WaveShell/main/install.sh | bash
 ```
 
-### Managing the service
+### Change the preset
 
-```bash
-systemctl --user status waveshell   # check status / logs
-systemctl --user stop waveshell     # stop it
-systemctl --user restart waveshell  # restart (e.g. after editing config)
-systemctl --user disable waveshell  # turn off autostart
-```
-
-### Changing preset after quick install
+After installation, run:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Zoltraak57/WaveShell/main/install.sh | bash -s -- --switch-preset
 ```
 
-Then choose `1` (high), `2` (medium), or `3` (low), press Enter, and WaveShell will restart with the new preset.
+Choose one of the following options, then press Enter:
 
-### Uninstalling
+1. **High**
+2. **Medium**
+3. **Low**
+
+WaveShell will restart with the selected preset.
+
+## Service management
+
+Use these commands to manage the WaveShell user service:
+
+```bash
+systemctl --user status waveshell    # Check status and logs
+systemctl --user stop waveshell      # Stop WaveShell
+systemctl --user restart waveshell   # Restart WaveShell
+systemctl --user disable waveshell   # Disable automatic startup
+```
+
+## Uninstallation
+
+You can uninstall WaveShell manually:
 
 ```bash
 systemctl --user disable --now waveshell
@@ -55,36 +70,42 @@ rm ~/.config/systemd/user/waveshell.service
 systemctl --user daemon-reload
 ```
 
-Or simply run the bundled uninstaller:
+Or, run the bundled uninstaller from the repository directory:
 
 ```bash
 ./uninstall.sh
 ```
 
----
-
 ## Documentation
 
-| Section | File | Description |
-|---------|------|-------------|
+| Topic | Documentation | Description |
+|:--|:--|:--|
 | How it works | [`docs/overview.md`](docs/overview.md) | Data flow and architecture |
-| Requirements | [`docs/requirements.md`](docs/requirements.md) | Dependencies needed |
-| Installation | [`docs/installation.md`](docs/installation.md) | How to install and manage the service |
-| File overview | [`docs/file-overview.md`](docs/file-overview.md) | Description of each repository file |
-| Configuration | [`docs/config.md`](docs/config.md) | All `Config.qml` properties |
+| Requirements | [`docs/requirements.md`](docs/requirements.md) | Required dependencies |
+| Installation | [`docs/installation.md`](docs/installation.md) | Installation and service management |
+| File overview | [`docs/file-overview.md`](docs/file-overview.md) | Description of repository files |
+| Configuration | [`docs/config.md`](docs/config.md) | `Config.qml` properties |
 | Full config example | [`docs/full-config.md`](docs/full-config.md) | Complete `Config.qml` example |
-| Presets | [`docs/presets.md`](docs/presets.md) | high/medium/low presets and how to switch |
+| Presets | [`docs/presets.md`](docs/presets.md) | Available presets and how to switch |
 | Matugen | [`docs/matugen.md`](docs/matugen.md) | Dynamic colors with Matugen |
-| cava.conf | [`docs/cava.md`](docs/cava.md) | cava audio backend configuration |
+| Cava configuration | [`docs/cava.md`](docs/cava.md) | Audio backend configuration |
 | Troubleshooting | [`docs/troubleshooting.md`](docs/troubleshooting.md) | Common issues and solutions |
-| About | [`docs/about.md`](docs/about.md) | About WaveShell and its main features |
-
----
+| About | [`docs/about.md`](docs/about.md) | Project overview and main features |
 
 ## About
 
-WaveShell is a lightweight audio visualizer for Quickshell on Wayland. Display a reactive waveform at the edge of your screen, driven by realtime audio from cava. Includes 3 presets (high/medium/low), Matugen integration for dynamic colors, and autostart via systemd. See full details in [`docs/about.md`](docs/about.md).
+WaveShell is a lightweight audio visualizer for Quickshell on Wayland. It displays a reactive waveform along the edge of your screen using real-time audio data from `cava`.
+
+### Features
+
+- Lightweight audio visualization.
+- Three built-in presets: High, Medium, and Low.
+- Matugen integration for dynamic colors.
+- Automatic startup through `systemd --user`.
+- Automatic service restart if the process crashes.
+
+For more information, see [`docs/about.md`](docs/about.md).
 
 ## License
 
-This project is licensed under the [GNU General Public License v3.0](LICENSE).
+WaveShell is licensed under the [GNU General Public License v3.0](LICENSE).
