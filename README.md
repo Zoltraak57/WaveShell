@@ -8,6 +8,18 @@ A lightweight, click-through audio visualizer widget for [Quickshell](https://qu
 
 
 
+### Preset Previews
+
+| Preset | Preview |
+|--------|---------|
+| **high** | Energetic, punchy, bass-heavy |
+| **medium** | Balanced, all-around (default) |
+| **low** | Smooth, ambient, light |
+
+<img src="images/preset-high.png" width="300" alt="high preset">
+<img src="images/preset-medium.png" width="300" alt="medium preset">
+<img src="images/preset-low.png" width="300" alt="low preset">
+
 
 It runs as a `systemd --user` service so it starts automatically with your graphical session and restarts itself if it ever crashes.
 
