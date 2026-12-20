@@ -34,17 +34,6 @@ SERVICE_DIR="$HOME/.config/systemd/user"
 PRESETS_DIR="$SOURCE_DIR/presets"
 
 # ------------------------------------------------------------
-# Command handling
-# ------------------------------------------------------------
-
-case "${1:-}" in
-    switch-preset|--switch-preset)
-        switch_preset
-        exit 0
-        ;;
-esac
-
-# ------------------------------------------------------------
 # Helpers
 # ------------------------------------------------------------
 
@@ -106,6 +95,26 @@ switch_preset() {
     echo "Check status:"
     echo "  systemctl --user status waveshell"
 }
+
+# ------------------------------------------------------------
+# Command handling
+# ------------------------------------------------------------
+
+case "${1:-}" in
+    switch-preset|--switch-preset)
+        if [ -t 0 ]; then
+            switch_preset
+        else
+            # Piped via curl|bash: stdin is not a terminal. Re-download to a
+            # temp file and re-run so interactive input works.
+            TMPFILE="$(mktemp)"
+            curl -fsSL "https://raw.githubusercontent.com/Zoltraak57/WaveShell/main/install.sh" -o "$TMPFILE"
+            bash "$TMPFILE" --switch-preset
+            rm -f "$TMPFILE"
+        fi
+        exit 0
+        ;;
+esac
 
 # ------------------------------------------------------------
 # Dependency checks
