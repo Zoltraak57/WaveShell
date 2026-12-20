@@ -45,39 +45,39 @@ have_cmd() {
 # Dependency checks
 # ------------------------------------------------------------
 
-echo "==> Memeriksa dependensi..."
+echo "==> Checking dependencies..."
 
 MISSING=0
 
 if ! have_cmd quickshell; then
-    echo "ERROR: 'quickshell' tidak ditemukan di PATH."
-    echo "       Pasang Quickshell terlebih dahulu (https://quickshell.outfoxxed.me/)."
+    echo "ERROR: 'quickshell' not found in PATH."
+    echo "       Install Quickshell first (https://quickshell.outfoxxed.me/)."
     MISSING=1
 fi
 
 if ! have_cmd cava; then
-    echo "ERROR: 'cava' tidak ditemukan di PATH."
-    echo "       Pasang cava terlebih dahulu (https://github.com/karlstav/cava)."
+    echo "ERROR: 'cava' not found in PATH."
+    echo "       Install cava first (https://github.com/karlstav/cava)."
     MISSING=1
 fi
 
 if [ "$MISSING" -ne 0 ]; then
     echo
-    echo "Installasi dibatalkan karena dependensi wajib belum terpenuhi."
+    echo "Installation cancelled because required dependencies are not met."
     exit 1
 fi
 
-# matugen opsional (digunakan untuk palet warna dinamis).
+# matugen optional (used for dynamic color palette).
 MATUGEN_AVAILABLE=0
 if have_cmd matugen; then
     MATUGEN_AVAILABLE=1
 else
     echo
-    echo "PERINGATAN: 'matugen' tidak ditemukan di PATH."
-    echo "            Warna dinamis (palette) tidak akan berfungsi sampai matugen terpasang."
-    echo "            Instalasi akan tetap dilanjutkan, dan berkas placeholder colors.json akan dibuat."
+    echo "WARNING: 'matugen' not found in PATH."
+    echo "            Dynamic colors (palette) will not work until matugen is installed."
+    echo "            Installation will still proceed, and a placeholder colors.json file will be created."
     echo
-    read -rp "Coba pasang matugen otomatis sekarang? [y/N] (lewati jika ingin pasang sendiri nanti): " install_matugen
+    read -rp "Try to install matugen automatically now? [y/N] (skip if you want to install it yourself later): " install_matugen
     case "$install_matugen" in
         y|Y)
             if have_cmd pacman; then
@@ -93,23 +93,23 @@ else
             elif have_cmd brew; then
                 brew install matugen || true
             else
-                echo "Tidak dapat mendeteksi manajer paket. Pasang matugen secara manual."
-                echo "Lihat: https://github.com/InioX/matugen"
+                echo "Unable to detect package manager. Install matugen manually."
+                echo "See: https://github.com/InioX/matugen"
             fi
             if have_cmd matugen; then
                 MATUGEN_AVAILABLE=1
-                echo "matugen berhasil dipasang."
+                echo "matugen installed successfully."
             else
-                echo "matugen tetap tidak tersedia. Anda dapat memasangnya nanti dan menjalankan 'matugen apply <gambar>'."
+                echo "matugen is still not available. You can install it later and run 'matugen apply <image>'."
             fi
             ;;
         *)
-            echo "Dilewati. Pasang matugen sendiri nanti jika diinginkan."
+            echo "Skipped. Install matugen yourself later if desired."
             ;;
     esac
 fi
 
-echo "==> Dependensi siap."
+echo "==> Dependencies ready."
 
 # ------------------------------------------------------------
 # Create directories
@@ -122,7 +122,7 @@ mkdir -p "$SERVICE_DIR"
 # Copy WaveShell files
 # ------------------------------------------------------------
 
-echo "==> Menyalin berkas WaveShell..."
+echo "==> Copying WaveShell files..."
 
 cp "$SOURCE_DIR/shell.qml" \
    "$SOURCE_DIR/WaveShell.qml" \
@@ -132,52 +132,16 @@ cp "$SOURCE_DIR/shell.qml" \
    "$INSTALL_DIR/"
 
 # ------------------------------------------------------------
-# Preset selection
-# ------------------------------------------------------------
-
-DEFAULT_PRESET="medium"
-SELECTED_PRESET="$DEFAULT_PRESET"
-
-if [ -t 0 ]; then
-    echo
-    echo "Pilih preset visualizer:"
-    echo "  1) high    - Energetic, punchy, bass-heavy (reaktif tinggi)"
-    echo "  2) medium  - Seimbang, all-around (default)"
-    echo "  3) low     - Halus, ambient, ringan (reaktif rendah)"
-    echo
-    read -rp "Pilihan [1-3] (default 2): " choice
-    case "$choice" in
-        1) SELECTED_PRESET="high" ;;
-        3) SELECTED_PRESET="low" ;;
-        2|"") SELECTED_PRESET="medium" ;;
-        *) echo "Pilihan tidak valid, menggunakan default: medium"; SELECTED_PRESET="medium" ;;
-    esac
-else
-    echo "==> Non-interaktif, menggunakan preset default: $DEFAULT_PRESET"
-fi
-
-echo "==> Memasang preset: $SELECTED_PRESET..."
-
-# Copy all presets so user can switch later.
-cp "$PRESETS_DIR/Config-high.qml" \
-   "$PRESETS_DIR/Config-medium.qml" \
-   "$PRESETS_DIR/Config-low.qml" \
-   "$INSTALL_DIR/"
-
-# Aktifkan preset yang dipilih sebagai Config.qml.
-cp "$PRESETS_DIR/Config-${SELECTED_PRESET}.qml" "$INSTALL_DIR/Config.qml"
-
-# ------------------------------------------------------------
 # Matugen integration
 # ------------------------------------------------------------
 
-echo "==> Mengonfigurasi integrasi Matugen..."
+echo "==> Configuring Matugen integration..."
 
-# Pastikan direktori cache matugen ada (digunakan oleh PaletteAdapter).
+# Ensure matugen cache directory exists (used by PaletteAdapter).
 mkdir -p "$HOME/.cache/matugen"
 
-# Buat berkas contoh colors.json jika belum ada, agar PaletteAdapter
-# tidak gagal saat pertama kali dijalankan sebelum matugen dijalankan.
+# Create sample colors.json if it doesn't exist, so PaletteAdapter
+# does not fail on first run before matugen is run.
 if [ ! -f "$HOME/.cache/matugen/colors.json" ]; then
     cat > "$HOME/.cache/matugen/colors.json" <<'EOF'
 {
@@ -190,20 +154,20 @@ if [ ! -f "$HOME/.cache/matugen/colors.json" ]; then
   }
 }
 EOF
-    echo "==> Berkas contoh matugen colors.json dibuat di ~/.cache/matugen/colors.json"
+    echo "==> Sample matugen colors.json created at ~/.cache/matugen/colors.json"
 fi
 
 if [ "$MATUGEN_AVAILABLE" -eq 1 ]; then
-    echo "==> matugen tersedia. Jalankan 'matugen apply <gambar>' untuk menetapkan palet asli."
+    echo "==> matugen is available. Run 'matugen apply <image>' to set the real palette."
 else
-    echo "==> matugen belum tersedia. Palet placeholder akan digunakan sampai matugen dipasang dan dijalankan."
+    echo "==> matugen is not yet available. Placeholder palette will be used until matugen is installed and run."
 fi
 
 # ------------------------------------------------------------
 # Create systemd user service
 # ------------------------------------------------------------
 
-echo "==> Membuat systemd service..."
+echo "==> Creating systemd service..."
 
 cat > "$SERVICE_DIR/waveshell.service" <<EOF
 [Unit]
@@ -225,7 +189,7 @@ EOF
 # Reload systemd
 # ------------------------------------------------------------
 
-echo "==> Me-reload user systemd..."
+echo "==> Reloading user systemd..."
 
 systemctl --user daemon-reload
 
@@ -233,7 +197,7 @@ systemctl --user daemon-reload
 # Enable at login
 # ------------------------------------------------------------
 
-echo "==> Mengaktifkan WaveShell..."
+echo "==> Enabling WaveShell..."
 
 systemctl --user enable waveshell.service
 
@@ -241,47 +205,86 @@ systemctl --user enable waveshell.service
 # Start now
 # ------------------------------------------------------------
 
-echo "==> Memulai WaveShell..."
+echo "==> Starting WaveShell..."
 
+systemctl --user restart waveshell.service
+
+# ------------------------------------------------------------
+# Preset selection (after install)
+# ------------------------------------------------------------
+
+DEFAULT_PRESET="medium"
+SELECTED_PRESET="$DEFAULT_PRESET"
+
+if [ -t 0 ]; then
+    echo
+    echo "Choose visualizer preset:"
+    echo "  1) high    - Energetic, punchy, bass-heavy (high reactivity)"
+    echo "  2) medium  - Balanced, all-around (default)"
+    echo "  3) low     - Smooth, ambient, light (low reactivity)"
+    echo
+    read -rp "Choice [1-3] (default 2): " choice
+    case "$choice" in
+        1) SELECTED_PRESET="high" ;;
+        3) SELECTED_PRESET="low" ;;
+        2|"") SELECTED_PRESET="medium" ;;
+        *) echo "Invalid choice, using default: medium"; SELECTED_PRESET="medium" ;;
+    esac
+else
+    echo "==> Non-interactive, using default preset: $DEFAULT_PRESET"
+fi
+
+echo "==> Installing preset: $SELECTED_PRESET..."
+
+# Copy all presets so user can switch later.
+cp "$PRESETS_DIR/Config-high.qml" \
+   "$PRESETS_DIR/Config-medium.qml" \
+   "$PRESETS_DIR/Config-low.qml" \
+   "$INSTALL_DIR/"
+
+# Enable selected preset as Config.qml.
+cp "$PRESETS_DIR/Config-${SELECTED_PRESET}.qml" "$INSTALL_DIR/Config.qml"
+
+echo "==> Restarting WaveShell with selected preset..."
 systemctl --user restart waveshell.service
 
 echo
 echo "=========================================="
-echo " WaveShell terinstal dengan sukses!"
+echo " WaveShell installed successfully!"
 echo "=========================================="
 echo
-echo "Preset terpilih: $SELECTED_PRESET"
+echo "Selected preset: $SELECTED_PRESET"
 echo
 echo "Files:"
 echo "  $INSTALL_DIR"
-echo "  Preset tersedia: high, medium, low"
+echo "  Available presets: high, medium, low"
 echo
 echo "Service:"
 echo "  waveshell.service"
 echo
-echo "Visualizer akan otomatis mulai saat sesi"
-echo "grafis dimulai."
+echo "Visualizer will automatically start when graphical session"
+echo "starts."
 echo
 echo "Matugen:"
-echo "  Palet dibaca dari ~/.cache/matugen/colors.json"
+echo "  Palette read from ~/.cache/matugen/colors.json"
 if [ "$MATUGEN_AVAILABLE" -eq 1 ]; then
-    echo "  Jalankan 'matugen apply <gambar>' untuk memperbarui warna secara langsung."
+    echo "  Run 'matugen apply <image>' to update colors directly."
 else
-    echo "  Pasang matugen terlebih dahulu, lalu jalankan 'matugen apply <gambar>'."
+    echo "  Install matugen first, then run 'matugen apply <image>'."
 fi
 echo
-echo "Ganti preset:"
+echo "Change preset:"
 echo "  ./switch-preset.sh"
-echo "  atau"
+echo "  or"
 echo "  cp \$INSTALL_DIR/Config-<preset>.qml \$INSTALL_DIR/Config.qml"
 echo "  systemctl --user restart waveshell"
 echo
-echo "Cek status:"
+echo "Check status:"
 echo "  systemctl --user status waveshell"
 echo
-echo "Hentikan:"
+echo "Stop:"
 echo "  systemctl --user stop waveshell"
 echo
-echo "Matikan autostart:"
+echo "Disable autostart:"
 echo "  systemctl --user disable waveshell"
 echo
