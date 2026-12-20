@@ -30,6 +30,14 @@ systemctl --user restart waveshell  # restart (e.g. after editing config)
 systemctl --user disable waveshell  # turn off autostart
 ```
 
+### Changing preset after quick install
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Zoltraak57/WaveShell/main/install.sh | bash -s -- --switch-preset
+```
+
+Then choose `1` (high), `2` (medium), or `3` (low), press Enter, and WaveShell will restart with the new preset.
+
 ### Uninstalling
 
 ```bash
