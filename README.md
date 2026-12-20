@@ -4,7 +4,6 @@ A lightweight, click-through audio visualizer widget for [Quickshell](https://qu
 
 **Language:** [English](README.md) · [Bahasa Indonesia](README-ID.md)
 
-## Preview
 
 <div align="center">
 
