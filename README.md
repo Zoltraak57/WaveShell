@@ -4,15 +4,36 @@ A lightweight, click-through audio visualizer widget for [Quickshell](https://qu
 
 **Language:** [English](README.md) · [Bahasa Indonesia](README-ID.md)
 
+## Preview
 
+<div align="center">
 
 ### Preset previews
 
-| Preset | Description |
-|:--|:--|
-| **High** | Energetic, punchy, and bass-heavy |
-| **Medium** | Balanced, all-around (default) |
-| **Low** | Smooth, ambient, and light |
+<table>
+  <thead>
+    <tr>
+      <th align="center">Preset</th>
+      <th align="center">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><strong>High</strong></td>
+      <td align="center">Energetic, punchy, and bass-heavy</td>
+    </tr>
+    <tr>
+      <td align="center"><strong>Medium</strong></td>
+      <td align="center">Balanced, all-around (default)</td>
+    </tr>
+    <tr>
+      <td align="center"><strong>Low</strong></td>
+      <td align="center">Smooth, ambient, and light</td>
+    </tr>
+  </tbody>
+</table>
+
+</div>
 
 <table>
   <tr>
