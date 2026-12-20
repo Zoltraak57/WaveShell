@@ -5,7 +5,7 @@ A lightweight, click-through audio visualizer widget for [Quickshell](https://qu
 # Preview
 
 
-https://github.com/user-attachments/assets/3dc9a7ec-ef08-4d02-8017-9497c4c52f61
+
 
 
 
