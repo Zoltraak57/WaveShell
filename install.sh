@@ -217,49 +217,19 @@ DEFAULT_PRESET="medium"
 SELECTED_PRESET="$DEFAULT_PRESET"
 
 if [ -t 0 ]; then
-    opts=("high" "medium" "low")
-    desc=("Energetic, punchy, bass-heavy (high reactivity)" "Balanced, all-around (default)" "Smooth, ambient, light (low reactivity)")
-    sel=1
-
     echo
-    echo "Choose visualizer preset (arrow keys / Enter):"
-
-    # hide cursor
-    echo -ne "\033[?25l"
-
-    draw_menu() {
-        for i in "${!opts[@]}"; do
-            if [ "$i" -eq "$sel" ]; then
-                printf "  > %s - %s\n" "${opts[$i]}" "${desc[$i]}"
-            else
-                printf "    %s - %s\n" "${opts[$i]}" "${desc[$i]}"
-            fi
-        done
-    }
-
-    draw_menu
-
-    while true; do
-        read -s -n 1 key
-        if [[ $key == $'\x1b' ]]; then
-            read -s -n 2 rest
-            case "$rest" in
-                '[A') ((sel--)); [ "$sel" -lt 0 ] && sel=$((${#opts[@]} - 1)) ;;
-                '[B') ((sel++)); [ "$sel" -ge ${#opts[@]} ] && sel=0 ;;
-            esac
-            echo -ne "\033[${#opts[@]}A"
-            draw_menu
-        elif [[ $key == '' || $key == $'\n' ]]; then
-            break
-        fi
-    done
-
-    # show cursor
-    echo -ne "\033[?25h"
-
-    SELECTED_PRESET="${opts[$sel]}"
+    echo "Choose visualizer preset:"
+    echo "  1) high    - Energetic, punchy, bass-heavy (high reactivity)"
+    echo "  2) medium  - Balanced, all-around (default)"
+    echo "  3) low     - Smooth, ambient, light (low reactivity)"
     echo
-    echo "==> Selected preset: $SELECTED_PRESET"
+    read -rp "Choice [1-3] (default 2): " choice
+    case "$choice" in
+        1) SELECTED_PRESET="high" ;;
+        3) SELECTED_PRESET="low" ;;
+        2|"") SELECTED_PRESET="medium" ;;
+        *) echo "Invalid choice, using default: medium"; SELECTED_PRESET="medium" ;;
+    esac
 else
     echo "==> Non-interactive, using default preset: $DEFAULT_PRESET"
 fi
