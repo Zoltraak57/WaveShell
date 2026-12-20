@@ -22,6 +22,12 @@ cd waveshell
 
 The installer will prompt you to choose a preset (`high`, `medium`, or `low`) and will check that `quickshell` and `cava` are installed before proceeding.
 
+### Pemasangan cepat via curl
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Zoltraak57/WaveShell/main/install.sh | bash
+```
+
 ### Managing the service
 
 ```bash
@@ -62,5 +68,10 @@ Or simply run the bundled uninstaller:
 | Matugen | [`docs/matugen.md`](docs/matugen.md) | Integrasi warna dinamis dengan Matugen |
 | cava.conf | [`docs/cava.md`](docs/cava.md) | Konfigurasi backend audio cava |
 | Troubleshooting | [`docs/troubleshooting.md`](docs/troubleshooting.md) | Masalah umum dan solusinya |
+| About | [`docs/about.md`](docs/about.md) | Tentang WaveShell dan fitur-fitur utamanya |
 
 ---
+
+## About
+
+WaveShell adalah audio visualizer ringan untuk Quickshell di Wayland. Tampilkan waveform reaktif di tepi layar, driven oleh audio realtime dari cava. Dilengkapi 3 preset (high/medium/low), integrasi Matugen untuk warna dinamis, dan autostart via systemd. Lihat detail lengkap di [`docs/about.md`](docs/about.md).

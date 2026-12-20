@@ -2,7 +2,33 @@
 
 set -e
 
-SOURCE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# ------------------------------------------------------------
+# Support running via curl | bash
+# If the script file isn't available locally (piped from curl),
+# download all needed project files to a temp directory first.
+# ------------------------------------------------------------
+
+SCRIPT_SOURCE="${BASH_SOURCE[0]}"
+SCRIPT_DIR="$(cd "$(dirname "${SCRIPT_SOURCE}")" 2>/dev/null && pwd)"
+
+if [ -z "${SCRIPT_DIR}" ] || [ ! -f "${SCRIPT_DIR}/install.sh" ]; then
+    echo "==> Detected curl|bash runner. Downloading WaveShell files to temp directory..."
+    TMPDIR="$(mktemp -d)"
+    trap 'rm -rf "${TMPDIR}"' EXIT
+
+    RAW_BASE="https://raw.githubusercontent.com/Zoltraak57/WaveShell/main"
+
+    for f in shell.qml WaveShell.qml WaveShellWindow.qml PaletteAdapter.qml cava.conf \
+             presets/Config-high.qml presets/Config-medium.qml presets/Config-low.qml; do
+        mkdir -p "${TMPDIR}/$(dirname "${f}")"
+        curl -fsSL "${RAW_BASE}/${f}" -o "${TMPDIR}/${f}"
+    done
+
+    cd "${TMPDIR}"
+    SCRIPT_DIR="${TMPDIR}"
+fi
+
+SOURCE_DIR="${SCRIPT_DIR}"
 INSTALL_DIR="$HOME/.config/quickshell/waveshell"
 SERVICE_DIR="$HOME/.config/systemd/user"
 PRESETS_DIR="$SOURCE_DIR/presets"
