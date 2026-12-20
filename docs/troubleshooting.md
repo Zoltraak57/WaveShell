@@ -32,7 +32,7 @@ systemctl --user restart waveshell
 
 - Confirm `usePalette: true` in `Config.qml`.
 - Confirm `~/.cache/matugen/colors.json` exists and contains valid colors.
-- Run `matugen apply <gambar>` to generate a real palette.
+- Run `matugen apply <image>` to generate a real palette.
 - WaveShell watches the file for changes; no restart needed after regenerating.
 
 If the palette file is missing or unparseable, WaveShell falls back to the

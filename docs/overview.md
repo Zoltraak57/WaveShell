@@ -1,9 +1,9 @@
-# Cara Kerja WaveShell
+# How WaveShell Works
 
 ```
 PipeWire audio  ─▶  cava (spectrum analyzer)  ─▶  WaveShell.qml (parses + smooths data)  ─▶  Canvas (draws waveform)
-                                                               ▲
-                                      Palette JSON (Matugen/Pywal)  ─▶  PaletteAdapter.qml  ┘
+                                                                ▲
+                                       Palette JSON (Matugen/Pywal)  ─▶  PaletteAdapter.qml  ┘
 ```
 
 - **`cava`** reads your system audio via PipeWire and streams ASCII bar values to stdout, configured by `cava.conf`.

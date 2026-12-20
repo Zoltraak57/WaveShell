@@ -1,4 +1,4 @@
-# Contoh Lengkap `Config.qml`
+# Full Config.qml Example
 
 This is the shipped default configuration — a strong, punchy, bass-heavy preset centered at the bottom of the screen:
 

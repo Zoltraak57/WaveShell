@@ -1,4 +1,4 @@
-# Preset WaveShell
+# WaveShell Presets
 
 Three presets ship with the installer and are copied to
 `~/.config/quickshell/waveshell/`:
@@ -13,26 +13,26 @@ The installer prompts you to pick one (default: `medium`). The chosen preset is
 installed as `Config.qml`; all three are kept as `Config-high.qml`,
 `Config-medium.qml`, and `Config-low.qml`.
 
-## Berkas preset
+## Preset files
 
-Semua preset tersedia di direktori `presets/`:
+All presets are available in the `presets/` directory:
 
 - `presets/Config-high.qml`
 - `presets/Config-medium.qml`
 - `presets/Config-low.qml`
 
-## Cara ganti preset setelah instalasi
+## How to switch presets after installation
 
-### Menggunakan skrip switch-preset
+### Using the switch-preset script
 
 ```bash
 ./switch-preset.sh
 ```
 
-Pilih preset yang diinginkan (`1` = high, `2` = medium, `3` = low), lalu layanan
-akan otomatis di-restart.
+Choose the preset you want (`1` = high, `2` = medium, `3` = low), and the service
+will automatically restart.
 
-### Secara manual
+### Manually
 
 ```bash
 cp ~/.config/quickshell/waveshell/Config-high.qml \
@@ -40,10 +40,9 @@ cp ~/.config/quickshell/waveshell/Config-high.qml \
 systemctl --user restart waveshell
 ```
 
-Ganti `Config-high.qml` dengan `Config-medium.qml` atau `Config-low.qml`
-sesuai keinginan.
+Replace `Config-high.qml` with `Config-medium.qml` or `Config-low.qml` as desired.
 
-## Contoh preset sederhana (custom)
+## Simple preset examples (custom)
 
 **Minimal / subtle (top bar, thin line):**
 

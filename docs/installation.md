@@ -1,4 +1,4 @@
-# Instalasi
+# Installation
 
 ```bash
 git clone <this-repo-url>
@@ -13,6 +13,12 @@ cd waveshell
 3. Reload the systemd user daemon, enable the service (autostart on login), and start it immediately.
 
 The installer will prompt you to choose a preset (`high`, `medium`, or `low`) and will check that `quickshell` and `cava` are installed before proceeding.
+
+### Quick install via curl
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Zoltraak57/WaveShell/main/install.sh | bash
+```
 
 ### Managing the service
 

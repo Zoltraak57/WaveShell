@@ -1,4 +1,4 @@
-# Konfigurasi `cava.conf`
+# cava.conf Configuration
 
 WaveShell launches `cava -p cava.conf` internally to get raw spectrum data —
 this file controls how `cava` captures and pre-processes audio, **before** it

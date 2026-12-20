@@ -1,4 +1,4 @@
-# Konfigurasi WaveShell (`Config.qml`)
+# Configuring WaveShell (`Config.qml`)
 
 After installing, edit the live copy at:
 

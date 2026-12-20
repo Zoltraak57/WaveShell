@@ -1,4 +1,4 @@
-# Persyaratan
+# Requirements
 
 | Dependency | Purpose |
 |------------|---------|

@@ -8,7 +8,7 @@
 | `PaletteAdapter.qml` | Watches and parses a JSON color-palette file (Matugen, Pywal, or similar), extracting up to a handful of colors to drive the waveform's dynamic gradient. |
 | `Config.qml` | **The file you edit.** All user-facing settings live here. |
 | `cava.conf` | Configuration for the `cava` audio-capture backend (sample rate, bar count, smoothing, etc). WaveShell launches `cava -p cava.conf` internally. |
-| `install.sh` | Installer script — copies files, checks dependencies, lets you pick a preset, and sets up the systemd service. |
+| `install.sh` | Installer script — copies files, checks dependencies, lets you pick a preset, and sets up the systemd service. Supports `curl | bash`. |
 | `uninstall.sh` | Removes WaveShell files and the systemd service. |
 | `switch-preset.sh` | Quickly switch between `high`, `medium`, and `low` presets and restart the service. |
 | `presets/Config-high.qml` | High-energy, punchy, bass-heavy preset. |

@@ -6,7 +6,7 @@ It runs as a `systemd --user` service so it starts automatically with your graph
 
 ---
 
-## Instalasi
+## Installation
 
 ```bash
 git clone <this-repo-url>
@@ -22,7 +22,7 @@ cd waveshell
 
 The installer will prompt you to choose a preset (`high`, `medium`, or `low`) and will check that `quickshell` and `cava` are installed before proceeding.
 
-### Pemasangan cepat via curl
+### Quick install via curl
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Zoltraak57/WaveShell/main/install.sh | bash
@@ -54,24 +54,24 @@ Or simply run the bundled uninstaller:
 
 ---
 
-## Dokumentasi
+## Documentation
 
-| Bagian | Berkas | Deskripsi |
-|--------|--------|-----------|
-| Cara kerja | [`docs/overview.md`](docs/overview.md) | Alur data dan arsitektur singkat |
-| Persyaratan | [`docs/requirements.md`](docs/requirements.md) | Dependensi yang dibutuhkan |
-| Instalasi | [`docs/installation.md`](docs/installation.md) | Cara memasang dan mengelola layanan |
-| Berkas | [`docs/file-overview.md`](docs/file-overview.md) | Penjelasan setiap berkas di repositori |
-| Konfigurasi | [`docs/config.md`](docs/config.md) | Semua properti `Config.qml` |
-| Contoh konfigurasi | [`docs/full-config.md`](docs/full-config.md) | Contoh lengkap `Config.qml` |
-| Preset | [`docs/presets.md`](docs/presets.md) | Preset high/medium/low dan cara ganti |
-| Matugen | [`docs/matugen.md`](docs/matugen.md) | Integrasi warna dinamis dengan Matugen |
-| cava.conf | [`docs/cava.md`](docs/cava.md) | Konfigurasi backend audio cava |
-| Troubleshooting | [`docs/troubleshooting.md`](docs/troubleshooting.md) | Masalah umum dan solusinya |
-| About | [`docs/about.md`](docs/about.md) | Tentang WaveShell dan fitur-fitur utamanya |
+| Section | File | Description |
+|---------|------|-------------|
+| How it works | [`docs/overview.md`](docs/overview.md) | Data flow and architecture |
+| Requirements | [`docs/requirements.md`](docs/requirements.md) | Dependencies needed |
+| Installation | [`docs/installation.md`](docs/installation.md) | How to install and manage the service |
+| File overview | [`docs/file-overview.md`](docs/file-overview.md) | Description of each repository file |
+| Configuration | [`docs/config.md`](docs/config.md) | All `Config.qml` properties |
+| Full config example | [`docs/full-config.md`](docs/full-config.md) | Complete `Config.qml` example |
+| Presets | [`docs/presets.md`](docs/presets.md) | high/medium/low presets and how to switch |
+| Matugen | [`docs/matugen.md`](docs/matugen.md) | Dynamic colors with Matugen |
+| cava.conf | [`docs/cava.md`](docs/cava.md) | cava audio backend configuration |
+| Troubleshooting | [`docs/troubleshooting.md`](docs/troubleshooting.md) | Common issues and solutions |
+| About | [`docs/about.md`](docs/about.md) | About WaveShell and its main features |
 
 ---
 
 ## About
 
-WaveShell adalah audio visualizer ringan untuk Quickshell di Wayland. Tampilkan waveform reaktif di tepi layar, driven oleh audio realtime dari cava. Dilengkapi 3 preset (high/medium/low), integrasi Matugen untuk warna dinamis, dan autostart via systemd. Lihat detail lengkap di [`docs/about.md`](docs/about.md).
+WaveShell is a lightweight audio visualizer for Quickshell on Wayland. Display a reactive waveform at the edge of your screen, driven by realtime audio from cava. Includes 3 presets (high/medium/low), Matugen integration for dynamic colors, and autostart via systemd. See full details in [`docs/about.md`](docs/about.md).
