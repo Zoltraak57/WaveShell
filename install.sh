@@ -58,6 +58,8 @@ switch_preset() {
 
     if [ -t 0 ]; then
         read -rp "Choose preset [1-3]: " choice
+    elif [ -c /dev/tty ]; then
+        read -rp "Choose preset [1-3]: " choice < /dev/tty
     else
         echo "ERROR: Cannot read interactive input. Run in a terminal."
         exit 1
@@ -102,16 +104,7 @@ switch_preset() {
 
 case "${1:-}" in
     switch-preset|--switch-preset)
-        if [ -t 0 ]; then
-            switch_preset
-        else
-            # Piped via curl|bash: stdin is not a terminal. Re-download to a
-            # temp file and re-run so interactive input works.
-            TMPFILE="$(mktemp)"
-            curl -fsSL "https://raw.githubusercontent.com/Zoltraak57/WaveShell/main/install.sh" -o "$TMPFILE"
-            bash "$TMPFILE" --switch-preset
-            rm -f "$TMPFILE"
-        fi
+        switch_preset
         exit 0
         ;;
 esac
