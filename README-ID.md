@@ -4,6 +4,8 @@ WaveShell adalah widget audio visualizer ringan, click-through untuk [Quickshell
 
 WaveShell berjalan sebagai layanan `systemd --user`, sehingga akan otomatis memulai bersama sesi grafis Anda dan memulai ulang dirinya sendiri jika pernah crash.
 
+**Bahasa:** [English](README.md) | [Bahasa Indonesia]()
+
 ---
 
 ## Instalasi
