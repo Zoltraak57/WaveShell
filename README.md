@@ -4,10 +4,12 @@ A lightweight, click-through audio visualizer widget for [Quickshell](https://qu
 
 **Language:** [English](README.md) · [Bahasa Indonesia](README-ID.md)
 
-## Preview
 
-### Preset previews
 
+<td align="center
+  ### Preset previews
+
+<td align="center
 | Preset | Description |
 |:--|:--|
 | **High** | Energetic, punchy, and bass-heavy |
