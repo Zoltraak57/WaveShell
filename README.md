@@ -76,3 +76,7 @@ Or simply run the bundled uninstaller:
 ## About
 
 WaveShell is a lightweight audio visualizer for Quickshell on Wayland. Display a reactive waveform at the edge of your screen, driven by realtime audio from cava. Includes 3 presets (high/medium/low), Matugen integration for dynamic colors, and autostart via systemd. See full details in [`docs/about.md`](docs/about.md).
+
+## License
+
+This project is licensed under the [GNU General Public License v3.0](LICENSE).
