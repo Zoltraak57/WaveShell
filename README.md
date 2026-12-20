@@ -2,6 +2,13 @@
 
 A lightweight, click-through audio visualizer widget for [Quickshell](https://quickshell.outfoxxed.me/) on Wayland. WaveShell draws a smooth, reactive waveform/spectrum ridge along the edge of your screen, driven by real-time audio data from [`cava`](https://github.com/karlstav/cava).
 
+# Preview
+
+
+https://github.com/user-attachments/assets/3dc9a7ec-ef08-4d02-8017-9497c4c52f61
+
+
+
 It runs as a `systemd --user` service so it starts automatically with your graphical session and restarts itself if it ever crashes.
 
 **Language:** [English]() | [Bahasa Indonesia](README-ID.md)
