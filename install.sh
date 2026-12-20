@@ -34,11 +34,77 @@ SERVICE_DIR="$HOME/.config/systemd/user"
 PRESETS_DIR="$SOURCE_DIR/presets"
 
 # ------------------------------------------------------------
+# Command handling
+# ------------------------------------------------------------
+
+case "${1:-}" in
+    switch-preset|--switch-preset)
+        switch_preset
+        exit 0
+        ;;
+esac
+
+# ------------------------------------------------------------
 # Helpers
 # ------------------------------------------------------------
 
 have_cmd() {
     command -v "$1" >/dev/null 2>&1
+}
+
+switch_preset() {
+    echo "==> WaveShell Preset Switcher"
+    echo
+    echo "Available presets:"
+    echo "  1) high    - Energetic, punchy, bass-heavy (high reactivity)"
+    echo "  2) medium  - Balanced, all-around (default)"
+    echo "  3) low     - Smooth, ambient, light (low reactivity)"
+    echo
+
+    if [ ! -d "$INSTALL_DIR" ]; then
+        echo "ERROR: Installation directory not found: $INSTALL_DIR"
+        echo "       Make sure WaveShell is installed with ./install.sh"
+        exit 1
+    fi
+
+    if [ -t 0 ]; then
+        read -rp "Choose preset [1-3]: " choice
+    else
+        echo "ERROR: Cannot read interactive input. Run in a terminal."
+        exit 1
+    fi
+
+    case "$choice" in
+        1) SELECTED="high" ;;
+        2) SELECTED="medium" ;;
+        3) SELECTED="low" ;;
+        *)
+            echo "Invalid choice."
+            exit 1
+            ;;
+    esac
+
+    SOURCE_PRESET="$INSTALL_DIR/Config-${SELECTED}.qml"
+    TARGET_CONFIG="$INSTALL_DIR/Config.qml"
+
+    if [ ! -f "$SOURCE_PRESET" ]; then
+        echo "ERROR: Preset file not found: $SOURCE_PRESET"
+        echo "       Copy all presets first with ./install.sh"
+        exit 1
+    fi
+
+    echo "==> Activating preset: $SELECTED"
+    cp "$SOURCE_PRESET" "$TARGET_CONFIG"
+
+    echo "==> Restarting WaveShell service..."
+    systemctl --user restart waveshell.service
+
+    echo
+    echo "Preset '$SELECTED' is now active. Colors will update automatically"
+    echo "if ~/.cache/matugen/colors.json is available."
+    echo
+    echo "Check status:"
+    echo "  systemctl --user status waveshell"
 }
 
 # ------------------------------------------------------------
@@ -274,7 +340,7 @@ else
 fi
 echo
 echo "Change preset:"
-echo "  ./switch-preset.sh"
+echo "  ./install.sh --switch-preset"
 echo "  or"
 echo "  cp \$INSTALL_DIR/Config-<preset>.qml \$INSTALL_DIR/Config.qml"
 echo "  systemctl --user restart waveshell"
