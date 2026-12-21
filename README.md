@@ -12,17 +12,25 @@ WaveShell is a lightweight, click-through audio visualizer widget for [Quickshel
 
 ## Preview
 
-<p align="center">
-  <img src="images/preset-high.png" width="32%" alt="WaveShell high preset">
-  <img src="images/preset-medium.png" width="32%" alt="WaveShell medium preset">
-  <img src="images/preset-low.png" width="32%" alt="WaveShell low preset">
-</p>
-
-| Preset | Character |
-| --- | --- |
-| **High** | Energetic, punchy, bass-heavy |
-| **Medium** (default) | Balanced, all-around |
-| **Low** | Smooth, ambient, light |
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <strong>High</strong><br>
+      <img src="images/preset-high.png" width="100%" alt="WaveShell high preset"><br>
+      <sub>Energetic, punchy, bass-heavy</sub>
+    </td>
+    <td align="center" width="33%">
+      <strong>Medium</strong> (default)<br>
+      <img src="images/preset-medium.png" width="100%" alt="WaveShell medium preset"><br>
+      <sub>Balanced, all-around</sub>
+    </td>
+    <td align="center" width="33%">
+      <strong>Low</strong><br>
+      <img src="images/preset-low.png" width="100%" alt="WaveShell low preset"><br>
+      <sub>Smooth, ambient, light</sub>
+    </td>
+  </tr>
+</table>
 
 ## Features
 

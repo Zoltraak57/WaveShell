@@ -12,17 +12,25 @@ WaveShell adalah widget audio visualizer ringan dan click-through untuk [Quicksh
 
 ## Pratinjau
 
-<p align="center">
-  <img src="images/preset-high.png" width="32%" alt="Preset high WaveShell">
-  <img src="images/preset-medium.png" width="32%" alt="Preset medium WaveShell">
-  <img src="images/preset-low.png" width="32%" alt="Preset low WaveShell">
-</p>
-
-| Preset | Karakter |
-| --- | --- |
-| **High** | Energik, punchy, dominan bass |
-| **Medium** (default) | Seimbang untuk pemakaian sehari-hari |
-| **Low** | Halus, ambient, ringan |
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <strong>High</strong><br>
+      <img src="images/preset-high.png" width="100%" alt="Preset high WaveShell"><br>
+      <sub>Energik, punchy, dominan bass</sub>
+    </td>
+    <td align="center" width="33%">
+      <strong>Medium</strong> (default)<br>
+      <img src="images/preset-medium.png" width="100%" alt="Preset medium WaveShell"><br>
+      <sub>Seimbang untuk pemakaian sehari-hari</sub>
+    </td>
+    <td align="center" width="33%">
+      <strong>Low</strong><br>
+      <img src="images/preset-low.png" width="100%" alt="Preset low WaveShell"><br>
+      <sub>Halus, ambient, ringan</sub>
+    </td>
+  </tr>
+</table>
 
 ## Fitur
 
