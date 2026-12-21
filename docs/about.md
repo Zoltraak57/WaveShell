@@ -42,4 +42,4 @@ curl -fsSL https://raw.githubusercontent.com/Zoltraak57/WaveShell/main/install.s
 
 ## License
 
-WaveShell is an open source project. Feel free to use, modify, and distribute as needed.
+WaveShell is licensed under the [GNU General Public License v3.0](../LICENSE). See the [`LICENSE`](../LICENSE) file for the full text.

@@ -1,45 +1,93 @@
-# WaveShell (Bahasa Indonesia)
+# WaveShell
 
-WaveShell adalah widget audio visualizer ringan, click-through untuk [Quickshell](https://quickshell.outfoxxed.me/) pada Wayland. WaveShell menggambarkan garis spektrum gelombang audio yang halus dan responsif di tepi layar, didorong oleh data audio realtime dari [`cava`](https://github.com/karlstav/cava).
+[English](README.md) | **Bahasa Indonesia**
 
-WaveShell berjalan sebagai layanan `systemd --user`, sehingga akan otomatis memulai bersama sesi grafis Anda dan memulai ulang dirinya sendiri jika pernah crash.
+WaveShell adalah widget audio visualizer ringan dan click-through untuk [Quickshell](https://quickshell.outfoxxed.me/) di Wayland. WaveShell menggambar waveform atau ridge spektrum yang reaktif di tepi layar menggunakan data audio real-time dari [`cava`](https://github.com/karlstav/cava).
 
-**Bahasa:** [English](README.md) | [Bahasa Indonesia]()
+<p align="center">
+  <a href="https://github.com/Zoltraak57"><img src="https://img.shields.io/badge/Maintainer-Zoltraak57-blue.svg" alt="Maintainer"></a>
+  <a href="https://github.com/Zoltraak57/WaveShell"><img src="https://img.shields.io/badge/Code-QML-blue.svg" alt="Code QML"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="Lisensi GPLv3"></a>
+</p>
 
----
+## Pratinjau
+
+<p align="center">
+  <img src="images/preset-high.png" width="32%" alt="Preset high WaveShell">
+  <img src="images/preset-medium.png" width="32%" alt="Preset medium WaveShell">
+  <img src="images/preset-low.png" width="32%" alt="Preset low WaveShell">
+</p>
+
+| Preset | Karakter |
+| --- | --- |
+| **High** | Energik, punchy, dominan bass |
+| **Medium** (default) | Seimbang untuk pemakaian sehari-hari |
+| **Low** | Halus, ambient, ringan |
+
+## Fitur
+
+- Visualizer waveform real-time dari audio sistem melalui PipeWire dan `cava`.
+- Overlay click-through yang tidak menghalangi klik di belakangnya.
+- Satu overlay untuk setiap monitor, dibuat otomatis.
+- Tiga preset: High, Medium (default), dan Low.
+- Warna dinamis dari palet Matugen (opsional).
+- Berjalan sebagai layanan `systemd --user` dan otomatis restart jika gagal.
+- Sensitivitas, boost frekuensi, smoothing, decay, dan respons beat bisa diatur.
+
+## Persyaratan
+
+- [Quickshell](https://quickshell.outfoxxed.me/)
+- [`cava`](https://github.com/karlstav/cava)
+- PipeWire
+- Wayland compositor dengan dukungan layer-shell (Hyprland, Sway, dll.)
+- `systemd --user`
+
+Matugen bersifat opsional. Lihat [`docs/requirements.md`](docs/requirements.md) untuk detailnya.
 
 ## Instalasi
 
-```bash
-git clone <this-repo-url>
-cd waveshell
-./install.sh
-```
-
-`install.sh` akan:
-
-1. Menyalin `shell.qml`, `Config.qml`, `WaveShell.qml`, `WaveShellWindow.qml`, dan `cava.conf` ke `~/.config/quickshell/waveshell/`.
-2. Membuat layanan `systemd --user` di `~/.config/systemd/user/waveshell.service` yang menjalankan `quickshell -c waveshell`.
-3. Me-reload daemon systemd user, mengaktifkan layanan (autostart saat login), dan memulainya segera.
-
-Pemasang akan meminta Anda memilih preset (`high`, `medium`, atau `low`) dan memeriksa apakah `quickshell` serta `cava` telah terpasang sebelum melanjutkan.
-
-### Instalasi cepat via curl
+### Instalasi cepat
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Zoltraak57/WaveShell/main/install.sh | bash
 ```
 
-### Mengelola layanan
+### Instalasi manual
 
 ```bash
-systemctl --user status waveshell   # cek status / log
-systemctl --user stop waveshell     # hentikan
-systemctl --user restart waveshell  # mulai ulang (mis. setelah mengedit konfigurasi)
-systemctl --user disable waveshell  # matikan autostart
+git clone https://github.com/Zoltraak57/WaveShell.git
+cd WaveShell
+./install.sh
 ```
 
-### Menghapas pemasangan
+Pemasang akan memeriksa `quickshell` dan `cava`, meminta pilihan preset (default: `medium`), menyalin berkas ke `~/.config/quickshell/waveshell/`, lalu membuat layanan systemd user `waveshell.service`.
+
+### Mengganti preset
+
+Setelah instalasi, jalankan:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Zoltraak57/WaveShell/main/install.sh | bash -s -- --switch-preset
+```
+
+Atau, jika sudah meng-clone repositori:
+
+```bash
+./switch-preset.sh
+```
+
+Pilih `1` (High), `2` (Medium), atau `3` (Low), lalu tekan Enter. Layanan akan restart dengan preset yang dipilih.
+
+## Mengelola layanan
+
+```bash
+systemctl --user status waveshell    # cek status dan log
+systemctl --user stop waveshell      # hentikan WaveShell
+systemctl --user restart waveshell   # restart setelah mengubah konfigurasi
+systemctl --user disable waveshell   # matikan autostart
+```
+
+## Uninstalasi
 
 ```bash
 systemctl --user disable --now waveshell
@@ -48,32 +96,30 @@ rm ~/.config/systemd/user/waveshell.service
 systemctl --user daemon-reload
 ```
 
-Atau cukup jalankan uninstaller yang disertakan:
+Atau jalankan uninstaller bawaan dari direktori repositori:
 
 ```bash
 ./uninstall.sh
 ```
 
----
-
 ## Dokumentasi
 
-| Bagian | Berkas | Deskripsi |
-|--------|--------|-----------|
+Dokumentasi detail tersedia dalam bahasa Inggris.
+
+| Topik | Berkas | Deskripsi |
+| --- | --- | --- |
 | Cara kerja | [`docs/overview.md`](docs/overview.md) | Alur data dan arsitektur |
 | Persyaratan | [`docs/requirements.md`](docs/requirements.md) | Dependensi yang dibutuhkan |
 | Instalasi | [`docs/installation.md`](docs/installation.md) | Cara memasang dan mengelola layanan |
 | Tinjauan berkas | [`docs/file-overview.md`](docs/file-overview.md) | Deskripsi setiap berkas di repositori |
 | Konfigurasi | [`docs/config.md`](docs/config.md) | Semua properti `Config.qml` |
 | Contoh konfigurasi lengkap | [`docs/full-config.md`](docs/full-config.md) | Contoh lengkap `Config.qml` |
-| Preset | [`docs/presets.md`](docs/presets.md) | Preset high/medium/low dan cara mengganti |
+| Preset | [`docs/presets.md`](docs/presets.md) | Preset High, Medium, dan Low serta cara menggantinya |
 | Matugen | [`docs/matugen.md`](docs/matugen.md) | Warna dinamis dengan Matugen |
-| cava.conf | [`docs/cava.md`](docs/cava.md) | Konfigurasi backend audio cava |
+| Konfigurasi cava | [`docs/cava.md`](docs/cava.md) | Konfigurasi backend audio |
 | Troubleshooting | [`docs/troubleshooting.md`](docs/troubleshooting.md) | Masalah umum dan solusinya |
-| Tentang | [`docs/about.md`](docs/about.md) | Tentang WaveShell dan fitur utamanya |
+| Tentang | [`docs/about.md`](docs/about.md) | Gambaran proyek dan fitur utama |
 
----
+## Lisensi
 
-## Tentang
-
-WaveShell adalah audio visualizer ringan untuk Quickshell di Wayland. Tampilkan waveform reaktif di tepi layar, didorong oleh audio realtime dari cava. Dilengkapi 3 preset (high/medium/low), integrasi Matugen untuk warna dinamis, dan autostart melalui systemd. Lihat detail lengkap di [`docs/about.md`](docs/about.md).
+WaveShell dilisensikan di bawah [GNU General Public License v3.0](LICENSE). Kamu bebas menggunakan, mempelajari, membagikan, dan memodifikasinya sesuai ketentuan lisensi tersebut. Teks lengkapnya ada di [`LICENSE`](LICENSE).

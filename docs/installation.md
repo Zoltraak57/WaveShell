@@ -1,8 +1,8 @@
 # Installation
 
 ```bash
-git clone <this-repo-url>
-cd waveshell
+git clone https://github.com/Zoltraak57/WaveShell.git
+cd WaveShell
 ./install.sh
 ```
 
